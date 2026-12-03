@@ -1,0 +1,77 @@
+{
+  "norms": {
+    "mean": 3.958536148071289,
+    "std": 0.43368208408355713,
+    "min": 2.453748941421509,
+    "median": 3.947258949279785,
+    "max": 6.315505027770996,
+    "p1": 2.9656612873077393,
+    "p99": 5.043736457824707,
+    "cv": 0.1095561757683754,
+    "largest_norm_tokens": [
+      "SPONSORED",
+      "\u0138\u013c",
+      "soDeliveryDate",
+      "enegger",
+      "Reviewer",
+      "yip",
+      "theless",
+      "inventoryQuantity",
+      "interstitial",
+      "76561",
+      "natureconservancy",
+      "DragonMagazine",
+      "\u0120Flavoring",
+      "isSpecialOrderable",
+      "ngth"
+    ],
+    "smallest_norm_tokens": [
+      "\u0120at",
+      "\u0120in",
+      "\u0120on",
+      "\u0120an",
+      "\u0120for",
+      "\u0120as",
+      "\u0120that",
+      "\u012010",
+      "\u0120to",
+      "\u012015",
+      "\u012012",
+      "\u0120by",
+      "\u01205",
+      "\u01208",
+      "\u0120In"
+    ],
+    "spearman_norm_vs_logfreq_seen": -0.46247522676249453,
+    "mean_norm_unseen_tokens": 4.210653305053711,
+    "mean_norm_seen_tokens": 3.940415143966675
+  },
+  "cosine": {
+    "raw": {
+      "mean": 0.2679155766963959,
+      "std": 0.053005822002887726,
+      "p1": 0.1511761099100113,
+      "p50": 0.266440212726593,
+      "p99": 0.405400812625885,
+      "nearest_neighbour_mean": 0.5224689245223999,
+      "nearest_neighbour_median": 0.5044649839401245
+    },
+    "centred": {
+      "mean": 9.193427104037255e-05,
+      "std": 0.0494409054517746,
+      "p1": -0.10325886309146881,
+      "p50": -0.002848595380783081,
+      "p99": 0.13706770539283752,
+      "nearest_neighbour_mean": 0.3182750642299652,
+      "nearest_neighbour_median": 0.28357505798339844
+    },
+    "mean_vector_norm_over_mean_row_norm": 0.5184065103530884
+  },
+  "spectrum": {
+    "effective_rank_participation_ratio": 427.692138671875,
+    "components_for_90pct": 558,
+    "components_for_99pct": 712,
+    "top1_component_share_centred": 0.018109280616044998,
+    "top1_energy_share_uncentred": 0.27196386456489563
+  }
+}

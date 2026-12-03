@@ -1,0 +1,124 @@
+SWEEP CONFIRMATION (base GPT-2 / Baseline A, validation hidden states; heuristic flags, not verdicts)
+
+Fixed clustering: hidden-state k-means, coverage-c active sets built from streamed TRAIN counts (validation)
+  k=16   c=0.95   gold recall 0.948 (ceiling: gold seen in cluster 0.998) | argmax in set 0.952 | mass 0.907 | active 10229 (20.4% of V) | cost 0.204 | ppl +47% (eps 0.1) | train pos/cluster 6,193,750
+  k=16   c=0.99   gold recall 0.987 (ceiling: gold seen in cluster 0.998) | argmax in set 0.978 | mass 0.958 | active 20625 (41.0% of V) | cost 0.411 | ppl +8% (eps 0.01) | train pos/cluster 6,193,750
+  k=16   c=0.995  gold recall 0.993 (ceiling: gold seen in cluster 0.998) | argmax in set 0.981 | mass 0.966 | active 24197 (48.1% of V) | cost 0.482 | ppl +4% (eps 0.01) | train pos/cluster 6,193,750
+  k=16   c=0.999  gold recall 0.997 (ceiling: gold seen in cluster 0.998) | argmax in set 0.986 | mass 0.975 | active 30046 (59.8% of V) | cost 0.598 | ppl +1% (eps 0.001) | train pos/cluster 6,193,750
+  k=32   c=0.95   gold recall 0.950 (ceiling: gold seen in cluster 0.998) | argmax in set 0.954 | mass 0.906 | active 8576 (17.1% of V) | cost 0.171 | ppl +44% (eps 0.1) | train pos/cluster 3,096,875
+  k=32   c=0.99   gold recall 0.988 (ceiling: gold seen in cluster 0.998) | argmax in set 0.979 | mass 0.956 | active 17871 (35.6% of V) | cost 0.356 | ppl +8% (eps 0.01) | train pos/cluster 3,096,875
+  k=32   c=0.995  gold recall 0.992 (ceiling: gold seen in cluster 0.998) | argmax in set 0.982 | mass 0.964 | active 21193 (42.2% of V) | cost 0.422 | ppl +4% (eps 0.01) | train pos/cluster 3,096,875
+  k=32   c=0.999  gold recall 0.997 (ceiling: gold seen in cluster 0.998) | argmax in set 0.985 | mass 0.973 | active 26644 (53.0% of V) | cost 0.531 | ppl +1% (eps 0.001) | train pos/cluster 3,096,875
+  k=64   c=0.95   gold recall 0.949 (ceiling: gold seen in cluster 0.996) | argmax in set 0.954 | mass 0.901 | active 7475 (14.9% of V) | cost 0.150 | ppl +46% (eps 0.1) | train pos/cluster 1,548,438
+  k=64   c=0.99   gold recall 0.985 (ceiling: gold seen in cluster 0.996) | argmax in set 0.977 | mass 0.953 | active 15465 (30.8% of V) | cost 0.309 | ppl +9% (eps 0.01) | train pos/cluster 1,548,438
+  k=64   c=0.995  gold recall 0.990 (ceiling: gold seen in cluster 0.996) | argmax in set 0.980 | mass 0.960 | active 18375 (36.6% of V) | cost 0.367 | ppl +5% (eps 0.01) | train pos/cluster 1,548,438
+  k=64   c=0.999  gold recall 0.995 (ceiling: gold seen in cluster 0.996) | argmax in set 0.984 | mass 0.969 | active 23000 (45.8% of V) | cost 0.459 | ppl +2% (eps 0.01) | train pos/cluster 1,548,438
+  k=128  c=0.95   gold recall 0.947 (ceiling: gold seen in cluster 0.993) | argmax in set 0.952 | mass 0.896 | active 6548 (13.0% of V) | cost 0.133 | ppl +45% (eps 0.1) | train pos/cluster 774,219
+  k=128  c=0.99   gold recall 0.983 (ceiling: gold seen in cluster 0.993) | argmax in set 0.976 | mass 0.948 | active 13363 (26.6% of V) | cost 0.268 | ppl +11% (eps 0.01) | train pos/cluster 774,219
+  k=128  c=0.995  gold recall 0.987 (ceiling: gold seen in cluster 0.993) | argmax in set 0.979 | mass 0.955 | active 15790 (31.4% of V) | cost 0.317 | ppl +7% (eps 0.01) | train pos/cluster 774,219
+  k=128  c=0.999  gold recall 0.992 (ceiling: gold seen in cluster 0.993) | argmax in set 0.981 | mass 0.963 | active 18961 (37.7% of V) | cost 0.380 | ppl +4% (eps 0.01) | train pos/cluster 774,219
+  k=256  c=0.95   gold recall 0.944 (ceiling: gold seen in cluster 0.988) | argmax in set 0.951 | mass 0.889 | active 5734 (11.4% of V) | cost 0.119 | ppl +47% (eps 0.1) | train pos/cluster 387,109
+  k=256  c=0.99   gold recall 0.979 (ceiling: gold seen in cluster 0.988) | argmax in set 0.973 | mass 0.939 | active 11387 (22.7% of V) | cost 0.232 | ppl +14% (eps 0.01) | train pos/cluster 387,109
+  k=256  c=0.995  gold recall 0.983 (ceiling: gold seen in cluster 0.988) | argmax in set 0.975 | mass 0.947 | active 13295 (26.5% of V) | cost 0.270 | ppl +10% (eps 0.01) | train pos/cluster 387,109
+  k=256  c=0.999  gold recall 0.987 (ceiling: gold seen in cluster 0.988) | argmax in set 0.978 | mass 0.953 | active 15016 (29.9% of V) | cost 0.304 | ppl +7% (eps 0.01) | train pos/cluster 387,109
+  FLAG: at c=0.999 some k gives an active set >50% of V, little saving expected there
+
+Multi-probe variants (name encodes k, clustering method, rows, scoring; lift = recall / chance, chance = p/k; cost uses the padded dense [k x cap] gather)
+  variant: k512_paper_centred_rows/norm_centroid
+    p=1   top-1 recall 0.194 (lift 99.4x) | gold recall 0.199 | mass 0.202 (p5 0.003) | cost 0.012 (82.3x fewer dot products) | ppl +48312% (eps 0.9)
+    p=2   top-1 recall 0.363 (lift 92.9x) | gold recall 0.349 | mass 0.351 (p5 0.011) | cost 0.014 (70.8x fewer dot products) | ppl +14468% (eps 0.6)
+    p=4   top-1 recall 0.551 (lift 70.6x) | gold recall 0.514 | mass 0.509 (p5 0.038) | cost 0.018 (55.3x fewer dot products) | ppl +3845% (eps 0.6)
+    p=8   top-1 recall 0.717 (lift 45.9x) | gold recall 0.659 | mass 0.650 (p5 0.132) | cost 0.026 (38.5x fewer dot products) | ppl +1099% (eps 0.3)
+    p=16  top-1 recall 0.840 (lift 26.9x) | gold recall 0.777 | mass 0.764 (p5 0.322) | cost 0.042 (24.0x fewer dot products) | ppl +384% (eps 0.3)
+    p=32  top-1 recall 0.925 (lift 14.8x) | gold recall 0.867 | mass 0.854 (p5 0.554) | cost 0.073 (13.7x fewer dot products) | ppl +149% (eps 0.1)
+    p=64  top-1 recall 0.970 (lift 7.8x) | gold recall 0.929 | mass 0.917 (p5 0.738) | cost 0.136 (7.3x fewer dot products) | ppl +61% (eps 0.1)
+    p=128 top-1 recall 0.990 (lift 4.0x) | gold recall 0.971 | mass 0.962 (p5 0.879) | cost 0.262 (3.8x fewer dot products) | ppl +23% (eps 0.01)
+    p=256 top-1 recall 0.997 (lift 2.0x) | gold recall 0.993 | mass 0.990 (p5 0.970) | cost 0.514 (1.9x fewer dot products) | ppl +5% (eps 0.01)
+    smallest p reaching top-1 recall >= 0.95: 64
+    smallest p reaching top-1 recall >= 0.99: 128
+  variant: k512_paper_centred_rows/mean_centroid
+    p=1   top-1 recall 0.385 (lift 197.2x) | gold recall 0.340 | mass 0.331 (p5 0.008) | cost 0.012 (82.3x fewer dot products) | ppl +14257% (eps 0.6)
+    p=2   top-1 recall 0.587 (lift 150.3x) | gold recall 0.514 | mass 0.502 (p5 0.032) | cost 0.014 (70.8x fewer dot products) | ppl +3499% (eps 0.6)
+    p=4   top-1 recall 0.711 (lift 91.0x) | gold recall 0.623 | mass 0.612 (p5 0.102) | cost 0.018 (55.3x fewer dot products) | ppl +1385% (eps 0.3)
+    p=8   top-1 recall 0.812 (lift 52.0x) | gold recall 0.717 | mass 0.709 (p5 0.227) | cost 0.026 (38.5x fewer dot products) | ppl +618% (eps 0.3)
+    p=16  top-1 recall 0.885 (lift 28.3x) | gold recall 0.805 | mass 0.792 (p5 0.401) | cost 0.042 (24.0x fewer dot products) | ppl +291% (eps 0.3)
+    p=32  top-1 recall 0.936 (lift 15.0x) | gold recall 0.874 | mass 0.861 (p5 0.576) | cost 0.073 (13.7x fewer dot products) | ppl +135% (eps 0.1)
+    p=64  top-1 recall 0.971 (lift 7.8x) | gold recall 0.929 | mass 0.918 (p5 0.741) | cost 0.136 (7.3x fewer dot products) | ppl +61% (eps 0.1)
+    p=128 top-1 recall 0.989 (lift 4.0x) | gold recall 0.969 | mass 0.960 (p5 0.876) | cost 0.262 (3.8x fewer dot products) | ppl +25% (eps 0.01)
+    p=256 top-1 recall 0.997 (lift 2.0x) | gold recall 0.993 | mass 0.989 (p5 0.969) | cost 0.514 (1.9x fewer dot products) | ppl +6% (eps 0.01)
+    smallest p reaching top-1 recall >= 0.95: 64
+    smallest p reaching top-1 recall >= 0.99: 256
+  variant: k1571_paper_centred_rows/norm_centroid
+    p=1   top-1 recall 0.167 (lift 261.6x) | gold recall 0.156 | mass 0.156 (p5 0.002) | cost 0.032 (31.4x fewer dot products) | ppl +59362% (eps 0.9)
+    p=2   top-1 recall 0.311 (lift 244.2x) | gold recall 0.281 | mass 0.284 (p5 0.009) | cost 0.033 (30.7x fewer dot products) | ppl +23189% (eps 0.6)
+    p=4   top-1 recall 0.492 (lift 193.0x) | gold recall 0.435 | mass 0.437 (p5 0.030) | cost 0.034 (29.6x fewer dot products) | ppl +6477% (eps 0.6)
+    p=8   top-1 recall 0.653 (lift 128.3x) | gold recall 0.577 | mass 0.565 (p5 0.083) | cost 0.036 (27.5x fewer dot products) | ppl +2051% (eps 0.3)
+    p=16  top-1 recall 0.773 (lift 75.9x) | gold recall 0.684 | mass 0.664 (p5 0.178) | cost 0.041 (24.1x fewer dot products) | ppl +795% (eps 0.3)
+    p=32  top-1 recall 0.856 (lift 42.0x) | gold recall 0.767 | mass 0.743 (p5 0.314) | cost 0.052 (19.4x fewer dot products) | ppl +379% (eps 0.3)
+    p=64  top-1 recall 0.915 (lift 22.5x) | gold recall 0.834 | mass 0.812 (p5 0.463) | cost 0.072 (13.9x fewer dot products) | ppl +199% (eps 0.1)
+    p=128 top-1 recall 0.958 (lift 11.8x) | gold recall 0.894 | mass 0.873 (p5 0.622) | cost 0.113 (8.9x fewer dot products) | ppl +95% (eps 0.1)
+    p=256 top-1 recall 0.984 (lift 6.0x) | gold recall 0.943 | mass 0.928 (p5 0.774) | cost 0.194 (5.1x fewer dot products) | ppl +43% (eps 0.1)
+    p=512 top-1 recall 0.996 (lift 3.1x) | gold recall 0.979 | mass 0.970 (p5 0.906) | cost 0.357 (2.8x fewer dot products) | ppl +14% (eps 0.01)
+    p=768 top-1 recall 0.998 (lift 2.0x) | gold recall 0.992 | mass 0.987 (p5 0.960) | cost 0.520 (1.9x fewer dot products) | ppl +5% (eps 0.01)
+    p=1024 top-1 recall 0.999 (lift 1.5x) | gold recall 0.997 | mass 0.996 (p5 0.986) | cost 0.683 (1.5x fewer dot products) | ppl +2% (eps 0.001)
+    smallest p reaching top-1 recall >= 0.95: 128
+    smallest p reaching top-1 recall >= 0.99: 512
+  variant: k1571_paper_centred_rows/mean_centroid
+    p=1   top-1 recall 0.358 (lift 562.4x) | gold recall 0.279 | mass 0.295 (p5 0.006) | cost 0.032 (31.4x fewer dot products) | ppl +22073% (eps 0.6)
+    p=2   top-1 recall 0.475 (lift 373.4x) | gold recall 0.387 | mass 0.394 (p5 0.016) | cost 0.033 (30.7x fewer dot products) | ppl +9059% (eps 0.6)
+    p=4   top-1 recall 0.618 (lift 242.7x) | gold recall 0.508 | mass 0.501 (p5 0.038) | cost 0.034 (29.6x fewer dot products) | ppl +3470% (eps 0.6)
+    p=8   top-1 recall 0.733 (lift 143.9x) | gold recall 0.616 | mass 0.598 (p5 0.091) | cost 0.036 (27.5x fewer dot products) | ppl +1433% (eps 0.3)
+    p=16  top-1 recall 0.810 (lift 79.6x) | gold recall 0.697 | mass 0.678 (p5 0.190) | cost 0.041 (24.1x fewer dot products) | ppl +708% (eps 0.3)
+    p=32  top-1 recall 0.869 (lift 42.7x) | gold recall 0.769 | mass 0.749 (p5 0.326) | cost 0.052 (19.4x fewer dot products) | ppl +381% (eps 0.3)
+    p=64  top-1 recall 0.920 (lift 22.6x) | gold recall 0.835 | mass 0.815 (p5 0.474) | cost 0.072 (13.9x fewer dot products) | ppl +199% (eps 0.1)
+    p=128 top-1 recall 0.958 (lift 11.8x) | gold recall 0.894 | mass 0.874 (p5 0.624) | cost 0.113 (8.9x fewer dot products) | ppl +94% (eps 0.1)
+    p=256 top-1 recall 0.983 (lift 6.0x) | gold recall 0.942 | mass 0.927 (p5 0.773) | cost 0.194 (5.1x fewer dot products) | ppl +43% (eps 0.1)
+    p=512 top-1 recall 0.995 (lift 3.1x) | gold recall 0.978 | mass 0.969 (p5 0.902) | cost 0.357 (2.8x fewer dot products) | ppl +15% (eps 0.01)
+    p=768 top-1 recall 0.998 (lift 2.0x) | gold recall 0.991 | mass 0.987 (p5 0.958) | cost 0.520 (1.9x fewer dot products) | ppl +5% (eps 0.01)
+    p=1024 top-1 recall 0.999 (lift 1.5x) | gold recall 0.997 | mass 0.995 (p5 0.986) | cost 0.683 (1.5x fewer dot products) | ppl +2% (eps 0.001)
+    smallest p reaching top-1 recall >= 0.95: 128
+    smallest p reaching top-1 recall >= 0.99: 512
+  variant: k3142_paper_centred_rows/norm_centroid
+    p=1   top-1 recall 0.181 (lift 567.8x) | gold recall 0.158 | mass 0.158 (p5 0.002) | cost 0.063 (15.9x fewer dot products) | ppl +55650% (eps 0.9)
+    p=2   top-1 recall 0.291 (lift 457.7x) | gold recall 0.247 | mass 0.256 (p5 0.007) | cost 0.063 (15.8x fewer dot products) | ppl +28832% (eps 0.6)
+    p=4   top-1 recall 0.428 (lift 336.4x) | gold recall 0.359 | mass 0.369 (p5 0.021) | cost 0.064 (15.7x fewer dot products) | ppl +11192% (eps 0.6)
+    p=8   top-1 recall 0.570 (lift 223.8x) | gold recall 0.475 | mass 0.477 (p5 0.053) | cost 0.065 (15.4x fewer dot products) | ppl +4377% (eps 0.6)
+    p=16  top-1 recall 0.711 (lift 139.7x) | gold recall 0.592 | mass 0.584 (p5 0.118) | cost 0.068 (14.8x fewer dot products) | ppl +1638% (eps 0.3)
+    p=32  top-1 recall 0.817 (lift 80.2x) | gold recall 0.691 | mass 0.673 (p5 0.220) | cost 0.073 (13.8x fewer dot products) | ppl +671% (eps 0.3)
+    p=64  top-1 recall 0.890 (lift 43.7x) | gold recall 0.771 | mass 0.749 (p5 0.346) | cost 0.083 (12.1x fewer dot products) | ppl +332% (eps 0.3)
+    p=128 top-1 recall 0.939 (lift 23.0x) | gold recall 0.840 | mass 0.816 (p5 0.488) | cost 0.103 (9.7x fewer dot products) | ppl +169% (eps 0.1)
+    p=256 top-1 recall 0.971 (lift 11.9x) | gold recall 0.899 | mass 0.877 (p5 0.639) | cost 0.144 (6.9x fewer dot products) | ppl +82% (eps 0.1)
+    p=512 top-1 recall 0.989 (lift 6.1x) | gold recall 0.948 | mass 0.931 (p5 0.788) | cost 0.226 (4.4x fewer dot products) | ppl +36% (eps 0.1)
+    p=768 top-1 recall 0.995 (lift 4.1x) | gold recall 0.969 | mass 0.957 (p5 0.865) | cost 0.307 (3.3x fewer dot products) | ppl +21% (eps 0.01)
+    p=1024 top-1 recall 0.997 (lift 3.1x) | gold recall 0.981 | mass 0.972 (p5 0.911) | cost 0.389 (2.6x fewer dot products) | ppl +12% (eps 0.01)
+    smallest p reaching top-1 recall >= 0.95: 256
+    smallest p reaching top-1 recall >= 0.99: 768
+  variant: k3142_paper_centred_rows/mean_centroid
+    p=1   top-1 recall 0.333 (lift 1047.7x) | gold recall 0.251 | mass 0.261 (p5 0.004) | cost 0.063 (15.9x fewer dot products) | ppl +26881% (eps 0.6)
+    p=2   top-1 recall 0.430 (lift 676.3x) | gold recall 0.330 | mass 0.337 (p5 0.011) | cost 0.063 (15.8x fewer dot products) | ppl +13596% (eps 0.6)
+    p=4   top-1 recall 0.537 (lift 422.0x) | gold recall 0.420 | mass 0.420 (p5 0.026) | cost 0.064 (15.7x fewer dot products) | ppl +6489% (eps 0.6)
+    p=8   top-1 recall 0.644 (lift 252.8x) | gold recall 0.513 | mass 0.509 (p5 0.062) | cost 0.065 (15.4x fewer dot products) | ppl +3099% (eps 0.6)
+    p=16  top-1 recall 0.753 (lift 147.8x) | gold recall 0.618 | mass 0.602 (p5 0.135) | cost 0.068 (14.8x fewer dot products) | ppl +1262% (eps 0.3)
+    p=32  top-1 recall 0.834 (lift 81.9x) | gold recall 0.703 | mass 0.682 (p5 0.234) | cost 0.073 (13.8x fewer dot products) | ppl +598% (eps 0.3)
+    p=64  top-1 recall 0.899 (lift 44.1x) | gold recall 0.781 | mass 0.756 (p5 0.367) | cost 0.083 (12.1x fewer dot products) | ppl +305% (eps 0.3)
+    p=128 top-1 recall 0.942 (lift 23.1x) | gold recall 0.846 | mass 0.821 (p5 0.507) | cost 0.103 (9.7x fewer dot products) | ppl +161% (eps 0.1)
+    p=256 top-1 recall 0.970 (lift 11.9x) | gold recall 0.901 | mass 0.880 (p5 0.651) | cost 0.144 (6.9x fewer dot products) | ppl +80% (eps 0.1)
+    p=512 top-1 recall 0.988 (lift 6.1x) | gold recall 0.948 | mass 0.931 (p5 0.791) | cost 0.226 (4.4x fewer dot products) | ppl +37% (eps 0.1)
+    p=768 top-1 recall 0.994 (lift 4.1x) | gold recall 0.968 | mass 0.956 (p5 0.864) | cost 0.307 (3.3x fewer dot products) | ppl +21% (eps 0.01)
+    p=1024 top-1 recall 0.997 (lift 3.1x) | gold recall 0.980 | mass 0.971 (p5 0.908) | cost 0.389 (2.6x fewer dot products) | ppl +12% (eps 0.01)
+    smallest p reaching top-1 recall >= 0.95: 256
+    smallest p reaching top-1 recall >= 0.99: 768
+
+Quality gate (proposal Section 4.8): top-1 agreement = full argmax inside the active set; perplexity = mixture proxy at its best eps
+  Q (agreement >= 0.95, ppl increase <= 5%): fixed k=16 c=0.995 (cost 0.482), fixed k=16 c=0.999 (cost 0.598), fixed k=32 c=0.995 (cost 0.422), fixed k=32 c=0.999 (cost 0.531), fixed k=64 c=0.999 (cost 0.459), fixed k=128 c=0.999 (cost 0.380), multi-probe k1571_paper_centred_rows/norm_centroid p=1024 (cost 0.683), multi-probe k1571_paper_centred_rows/mean_centroid p=1024 (cost 0.683)
+  Q-strict (agreement >= 0.98, ppl increase <= 2%): fixed k=16 c=0.999 (cost 0.598), fixed k=32 c=0.999 (cost 0.531), multi-probe k1571_paper_centred_rows/norm_centroid p=1024 (cost 0.683), multi-probe k1571_paper_centred_rows/mean_centroid p=1024 (cost 0.683)
+  eps-free: configurations with top-1 agreement >= 0.95, cheapest first: multi-probe k1571_paper_centred_rows/norm_centroid p=128 (cost 0.113, ppl +95%), multi-probe k1571_paper_centred_rows/mean_centroid p=128 (cost 0.113, ppl +94%), fixed k=256 c=0.95 (cost 0.119, ppl +47%), fixed k=128 c=0.95 (cost 0.133, ppl +45%), multi-probe k512_paper_centred_rows/norm_centroid p=64 (cost 0.136, ppl +61%), multi-probe k512_paper_centred_rows/mean_centroid p=64 (cost 0.136, ppl +61%)
+  eps-free: configurations with top-1 agreement >= 0.98, cheapest first: multi-probe k1571_paper_centred_rows/norm_centroid p=256 (cost 0.194, ppl +43%), multi-probe k1571_paper_centred_rows/mean_centroid p=256 (cost 0.194, ppl +43%), multi-probe k3142_paper_centred_rows/norm_centroid p=512 (cost 0.226, ppl +36%), multi-probe k3142_paper_centred_rows/mean_centroid p=512 (cost 0.226, ppl +37%), multi-probe k512_paper_centred_rows/norm_centroid p=128 (cost 0.262, ppl +23%), multi-probe k512_paper_centred_rows/mean_centroid p=128 (cost 0.262, ppl +25%)
+  best top-1 agreement seen 0.999; lowest ppl increase seen 0.5%
+  If the ppl gate fails everywhere while agreement passes somewhere, the mixture proxy is dominating: see the Section 7 fallback (gate on top-1 agreement and KL).
+
+VQ-Logits codebook initialisation (before fine-tuning)
+  K=1024  logit Pearson r 0.6722 | rel. RMSE 0.739 | KL(true||approx) mean 4.6237 (p95 7.7016)
+  K=2048  logit Pearson r 0.6718 | rel. RMSE 0.740 | KL(true||approx) mean 4.3808 (p95 7.2902)
+  K=4096  logit Pearson r 0.6797 | rel. RMSE 0.733 | KL(true||approx) mean 3.9348 (p95 6.9006)
+  KL(K=1024) / KL(K=4096) = 1.18

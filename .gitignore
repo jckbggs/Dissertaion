@@ -11,3 +11,5 @@ checkpoints/
 *.pth
 *.bin
 *.safetensors
+# large generated count arrays (regenerable, exceed GitHub limits)
+artifacts/fixed_counts/counts_*.npy

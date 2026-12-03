@@ -1,0 +1,51 @@
+{
+  "provenance": {
+    "dataset_id": "Salesforce/wikitext",
+    "dataset_config": "wikitext-103-raw-v1",
+    "dataset_version": "0.0.0",
+    "tokeniser": "gpt2",
+    "tokeniser_vocab_size": 50257,
+    "add_special_tokens": false,
+    "block_size": 1024,
+    "seed": 1234,
+    "versions": {
+      "python": "3.11.17",
+      "datasets": "5.1.0",
+      "transformers": "5.19.0",
+      "numpy": "2.4.6",
+      "platform": "Windows-10-10.0.26200-SP0"
+    }
+  },
+  "splits": {
+    "train": {
+      "raw_rows": 1801350,
+      "nonempty_rows": 1165029,
+      "tokens": 117920140,
+      "unique_tokens": 46887,
+      "blocks": 115146,
+      "tokens_in_blocks": 117909504,
+      "tokens_dropped_in_packing": 10636,
+      "sha256_token_stream": "1f187e5e7f41dbb4fb2584de3a7ac544f1e674f38e343a9b8340a05a5eaaf67a"
+    },
+    "validation": {
+      "raw_rows": 3760,
+      "nonempty_rows": 2461,
+      "tokens": 247289,
+      "unique_tokens": 18269,
+      "blocks": 241,
+      "tokens_in_blocks": 246784,
+      "tokens_dropped_in_packing": 505,
+      "sha256_token_stream": "515cfc58841885355d5bd959e06e1585a1d9149cd580afff23a1f1235107f40f"
+    },
+    "test": {
+      "raw_rows": 4358,
+      "nonempty_rows": 2891,
+      "tokens": 283287,
+      "unique_tokens": 19036,
+      "blocks": 276,
+      "tokens_in_blocks": 282624,
+      "tokens_dropped_in_packing": 663,
+      "sha256_token_stream": "c6d7081b9fb304af660d3044ffa7aa9165f8ffe3cf175d1e0776f16b08b5b325"
+    }
+  }
+}
