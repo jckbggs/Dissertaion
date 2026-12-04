@@ -1,0 +1,48 @@
+{
+  "dtype": "torch.float16",
+  "windows": 20,
+  "ppl_A": 22.9197737109536,
+  "ppl_B": 22.9197737109536,
+  "ppl_rel_diff": 0.0,
+  "top1_agreement_B_vs_A": 1.0,
+  "kl_B_to_A": 0.0,
+  "max_abs_logit_diff": 0.0,
+  "generation": [
+    {
+      "prompt": 0,
+      "identical": true,
+      "first_divergence": null
+    },
+    {
+      "prompt": 1,
+      "identical": true,
+      "first_divergence": null
+    },
+    {
+      "prompt": 2,
+      "identical": true,
+      "first_divergence": null
+    }
+  ],
+  "all_generations_identical": true,
+  "pass": true,
+  "meta": {
+    "timestamp_utc": "2026-12-03T22:54:20+00:00",
+    "hostname": "Hoover",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.17",
+    "git_commit": "ac266e7ca884af4f185921087597ce44ea3413a2",
+    "git_dirty": true,
+    "seed": 1234,
+    "torch": "2.14.1+cu132",
+    "transformers": "5.19.0",
+    "datasets": "5.1.0",
+    "numpy": "2.4.6",
+    "cuda_runtime": "13.2",
+    "cudnn": 92400,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "cuda_visible_devices": null,
+    "slurm_job_id": null,
+    "nvidia_driver": "610.74"
+  }
+}

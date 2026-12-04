@@ -1,0 +1,19 @@
+# Linux / A100 environment, pinned to the versions used on the development laptop.
+# Install torch first from the wheel index matching the cluster's CUDA driver, e.g.
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu128
+# then: pip install -r requirements-a100.txt
+transformers==5.19.0
+datasets==5.1.0
+tokenizers==0.23.2
+huggingface_hub==1.33.0
+safetensors==0.8.0
+accelerate==1.15.0
+pyarrow==25.0.1
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.6
+scikit-learn==1.9.1
+faiss-cpu==1.14.3
+matplotlib==3.11.2
+nvidia-ml-py==13.615.71
+tqdm

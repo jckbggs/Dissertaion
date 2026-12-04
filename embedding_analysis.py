@@ -1,4 +1,4 @@
-"""Steps 4-5 (O1): geometry of the GPT-2 output embedding and confirmation of the planned sweep values.
+"""Geometry of the GPT-2 output embedding and confirmation of the planned sweep values.
 
 Run (after prep_data.py):  python embedding_analysis.py
 Options: --n-blocks 32        validation blocks used for hidden-state experiments
@@ -54,7 +54,7 @@ EPS_LIST = (1e-4, 1e-3, 1e-2, 1e-1, 3e-1, 6e-1, 9e-1)   # epsilon values for the
 MIN_CTX = 32          # ignore the first positions of each block (little context)
 
 
-# ============================================================================ loading
+# ==loading
 def load_model(device):
     model = GPT2LMHeadModel.from_pretrained(MODEL_NAME).to(device).eval()
     W = model.lm_head.weight.detach()
@@ -85,7 +85,7 @@ def collect_hidden(model, Wt, split, n_blocks, device, sanity=False):
     return H, y
 
 
-# ============================================================================ Part A: geometry
+# geometry
 def spearman(a, b):
     ra = np.argsort(np.argsort(a)).astype(np.float64)
     rb = np.argsort(np.argsort(b)).astype(np.float64)
@@ -150,7 +150,7 @@ def random_matched_matrix(S, Vh, mu, n):
     return ((Z * (S / np.sqrt(n - 1))) @ Vh).numpy() + mu
 
 
-# ============================================================================ clustering helpers
+# clustering helpers
 def _fit_kmeans(X, k, niter=25, spherical=False):
     # max_points_per_centroid raised so faiss does NOT subsample (default 256/centroid would use only 4096 rows at k=16).
     km = faiss.Kmeans(X.shape[1], k, niter=niter, nredo=1, seed=SEED, verbose=False, spherical=spherical,
@@ -287,7 +287,7 @@ def get_multiprobe_clustering(W, k, centre, method="post", iters=50):
     return out
 
 
-# ============================================================================ Part B: sweeps on real hidden states
+# sweeps on real hidden states
 def _mix_nll_sums(logits, mask, y):
     """Summed NLL of the gold tokens under the proposal's epsilon-mixture over active set `mask` (B,V bool),
     for each eps in EPS_LIST. Uses output_head.head_log_probs so analysis and heads share one definition."""
@@ -376,7 +376,7 @@ def multiprobe_vq_eval(H, y, Wt, variants, vq_cl, bs=256):
     return pd.DataFrame(mp_rows), pd.DataFrame(vq_rows), {"entropy_nats_mean": float(cat(ent).mean()), "n_positions": int(H.shape[0])}
 
 
-# ---- fixed clustering: centroids from a sample, counts from many more train blocks
+# fixed clustering: centroids from a sample, counts from many more train blocks
 def get_fixed_centroids(load_htr, n_fit):
     d = ART_DIR / "fixed_counts"
     d.mkdir(parents=True, exist_ok=True)
@@ -478,7 +478,7 @@ def fixed_clustering_eval(Hva, yva, Wt, cents, counts, bs=256):
     return pd.DataFrame(rows)
 
 
-# ============================================================================ step 5: confirmation
+# confirmation
 def sweep_check(fixed_df, mp_df, vq_df):
     L = ["SWEEP CONFIRMATION (base GPT-2 / Baseline A, validation hidden states; heuristic flags, not verdicts)", ""]
 
@@ -540,7 +540,7 @@ def sweep_check(fixed_df, mp_df, vq_df):
     return "\n".join(L)
 
 
-# ============================================================================ plots
+# plots
 def plot_geometry(norms, counts, cos_samples, evr, path):
     fig, ax = plt.subplots(2, 2, figsize=(12, 9))
     ax[0, 0].hist(norms, bins=100)
@@ -603,7 +603,7 @@ def plot_sweeps(fixed_df, mp_df, vq_df, path):
     fig.tight_layout(); fig.savefig(path, dpi=150); plt.close(fig)
 
 
-# ============================================================================ main
+# main
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-blocks", type=int, default=32)
@@ -637,7 +637,7 @@ def main():
     if counts is None:
         print("note: token_counts_train.npy missing, run prep_data.py first for frequency-related analysis")
 
-    # ---- Part A: geometry of the output matrix rows
+    # geometry of the output matrix rows
     print("\n[A1] norms"); norm_res, norms = norm_analysis(W, counts, tok); print(norm_res)
     print("\n[A2] cosine structure"); cos_res, cos_samples = cosine_analysis(W); print(cos_res)
     print("\n[A3] spectrum"); spec_res, evr, S, Vh, mu = spectrum_analysis(W); print(spec_res)
@@ -663,7 +663,7 @@ def main():
     print(km_df.to_string(index=False, float_format=lambda x: f"{x:.4g}"))
     plot_clustering(km_df, FIG_DIR / "kmeans_quality.png")
 
-    # ---- Part B: planned sweeps on real hidden states
+    # planned sweeps on real hidden states
     print(f"\n[B1] multi-probe clusterings: k={args.mp_k}, method={args.mp_method}")
     variants = {}
     for k_mp in args.mp_k:
