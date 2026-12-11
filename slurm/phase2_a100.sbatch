@@ -1,6 +1,7 @@
 #!/bin/bash
 # Phase 2 (O2) on the university A100. Fill in the <...> placeholders for your cluster first.
-# Usage:  sbatch slurm/phase2_a100.sbatch <stage>
+# Usage:  sbatch slurm/phase2_a100.sbatch <stage>     (Slurm cluster)
+#    or:  bash slurm/phase2_a100.sbatch <stage>       (directly on an A100 machine; activate the conda env first)
 #   check      A vs B equivalence + full validation perplexity for A and B          (~10 min)
 #   noise      noise check: Baseline A, 50 prompts x 10 repeats, then the analysis   (~1-2 h)
 #   baselines  A and B, interleaved, REPEATS from the noise check (default 5)         (~1-2 h)
@@ -20,7 +21,7 @@ set -euo pipefail
 STAGE=${1:?give a stage: check | noise | baselines | finetune | c}
 REPEATS=${REPEATS:-5}               # set from noise_threshold.json: REPEATS=7 sbatch ... baselines
 
-cd "${SLURM_SUBMIT_DIR}"
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"   # under Slurm: submit dir; with bash: repo root
 mkdir -p logs
 # module load <cuda / anaconda modules for your cluster>
 # source activate dissertation-project       (or: conda activate dissertation-project)
@@ -28,7 +29,7 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1   # compute nodes often have no i
 export PYTHONUNBUFFERED=1
 
 # record the GPU state for the run log
-nvidia-smi -q -d CLOCK,POWER,PERFORMANCE,TEMPERATURE > "logs/nvidia-smi-${SLURM_JOB_ID}-${STAGE}.txt" || true
+nvidia-smi -q -d CLOCK,POWER,PERFORMANCE,TEMPERATURE > "logs/nvidia-smi-${SLURM_JOB_ID:-local-$(date +%Y%m%d-%H%M%S)}-${STAGE}.txt" || true
 # Clock locking needs admin rights. If HPC support enable it (or run it in a prolog), record the value used:
 #   nvidia-smi -pm 1 && nvidia-smi -lgc 1410,1410
 # Otherwise leave clocks free; run_energy.py records the observed SM clock range for every run.
